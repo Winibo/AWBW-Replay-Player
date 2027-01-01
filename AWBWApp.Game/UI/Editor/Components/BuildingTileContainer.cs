@@ -203,7 +203,7 @@ namespace AWBWApp.Game.UI.Editor.Components
             return false;
         }
 
-        private class DropDownLabel : SpriteText
+        private partial class DropDownLabel : SpriteText
         {
         }
     }

@@ -27,7 +27,7 @@ namespace AWBWApp.Game.API.Replay.Actions
 
             foreach (var discoveryEntry in (JObject)discoveryCollection)
             {
-                if (discoveryEntry.Value == null || discoveryEntry.Value.Type == JTokenType.Null)
+                if (discoveryEntry.Value == null || discoveryEntry.Value.Type != JTokenType.Object)
                     continue;
 
                 var discovery = new Discovery();

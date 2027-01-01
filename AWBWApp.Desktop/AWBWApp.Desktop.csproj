@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup Label="Project">
-    <TargetFramework>net6.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <OutputType>WinExe</OutputType>
     <AssemblyName>AWBW Replay Player</AssemblyName>
     <ApplicationIcon>game.ico</ApplicationIcon>
@@ -16,5 +16,8 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Clowd.Squirrel" Version="2.9.42" />
+    <PackageReference Include="NuGet.Common" Version="5.11.7" />
+    <PackageReference Include="NuGet.Packaging" Version="5.11.7" />
+    <PackageReference Include="NuGet.Protocol" Version="5.11.7" />
   </ItemGroup>
 </Project>

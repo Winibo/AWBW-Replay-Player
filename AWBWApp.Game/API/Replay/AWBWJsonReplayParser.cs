@@ -76,21 +76,21 @@ namespace AWBWApp.Game.API.Replay
 
                 if (text.StartsWith(turn_start_text))
                 {
-                    if (gameStateFile != null)
+                    if (!gameStateFile.IsEmpty)
                         throw new Exception("Cannot parse replay. The zip file contains multiple replays.");
 
                     gameStateFile = text;
                 }
                 else if (text.StartsWith("p:"))
                 {
-                    if (replayFile != null)
+                    if (!replayFile.IsEmpty)
                         throw new Exception("Cannot parse replay. The zip file contains multiple replays.");
 
                     replayFile = text;
                 }
             }
 
-            if (gameStateFile == null)
+            if (gameStateFile.IsEmpty)
             {
                 if (corruptedGzip)
                     throw new CorruptedReplayException();
@@ -99,7 +99,7 @@ namespace AWBWApp.Game.API.Replay
             }
 
             var replayData = readBaseReplayData(gameStateFile);
-            if (replayFile != null)
+            if (!replayFile.IsEmpty)
                 readReplayActions(replayData, replayFile);
             replayData.ReplayInfo.ReplayVersion = 2;
 
